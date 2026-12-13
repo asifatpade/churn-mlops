@@ -3,8 +3,15 @@
 Predicts which telecom customers are likely to cancel, served as a production REST API
 with experiment tracking, CI/CD, a quality gate, containerised cloud deployment and drift monitoring.
 
-**JD skills shown:** core Machine Learning · production-grade pipelines · cloud deployment ·
-monitoring & optimisation of models · documentation.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-189AB4)
+![MLflow](https://img.shields.io/badge/MLflow-0194E2?logo=mlflow&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+
+**Highlights:** 0.842 test ROC-AUC · profit-optimised decision threshold (+88% projected campaign profit) ·
+per-prediction SHAP explanations · CI quality gate · PSI drift monitoring.
 
 ## Architecture
 
@@ -38,7 +45,7 @@ gcloud run deploy churn-api --source . --region asia-south1 --allow-unauthentica
 # Azure: az containerapp up --name churn-api --source .
 ```
 
-## Design decisions (talk about these in interviews)
+## Design decisions
 
 | Decision | Why |
 |---|---|
@@ -97,7 +104,7 @@ adds another **$2,045 per 1,000 customers**: a missed churner costs much more th
 Global importance (mean |SHAP|, test set): **tenure** 1.03 › InternetService 0.59 › MonthlyCharges 0.59 › Contract 0.54 › TotalCharges 0.42.
 New customers on fiber and month-to-month contracts are the highest risk.
 
-The MonthlyCharges sign above is a good interview topic. On its own, a high bill raises churn, but MonthlyCharges is
+A note on the MonthlyCharges sign above: on its own, a high bill raises churn, but MonthlyCharges is
 strongly correlated with TotalCharges and InternetService, so the linear model shares credit between them.
 **SHAP explains the model, not causality.** Correlated features need to be read together.
 
