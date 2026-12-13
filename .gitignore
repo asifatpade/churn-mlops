@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+mlruns/
+mlflow.db
+logs/
+reports/
+data/raw/
+# Model files are rebuilt by `python -m src.train`; keep the metrics as evidence
+artifacts/*
+!artifacts/metrics.json

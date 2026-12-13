@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-train-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit + integration tests
+        run: pytest -q
+      - name: Train with quality gate (fails the build if ROC-AUC < 0.75)
+        run: python -m src.train --no-mlflow
+      - name: Build container
+        run: docker build -t churn-api:${{ github.sha }} .
+      - name: Smoke-test container
+        run: |
+          docker run -d -p 8080:8080 --name api churn-api:${{ github.sha }}
+          sleep 8
+          curl -fsS localhost:8080/health

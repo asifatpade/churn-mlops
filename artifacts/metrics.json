@@ -1,0 +1,75 @@
+{
+  "model": "logreg",
+  "version": "20261211211744",
+  "threshold": 0.49,
+  "f1_threshold": 0.6,
+  "cv_roc_auc": {
+    "logreg": 0.8455,
+    "random_forest": 0.8446,
+    "xgboost": 0.8418
+  },
+  "test": {
+    "roc_auc": 0.8416,
+    "pr_auc": 0.6327,
+    "f1": 0.613,
+    "precision": 0.4992,
+    "recall": 0.7941
+  },
+  "test_at_f1_threshold": {
+    "roc_auc": 0.8416,
+    "pr_auc": 0.6327,
+    "f1": 0.6118,
+    "precision": 0.5399,
+    "recall": 0.7059
+  },
+  "business": {
+    "assumptions": {
+      "offer_cost": 50.0,
+      "success_rate": 0.3,
+      "months_saved": 12.0
+    },
+    "per_1000_customers": {
+      "model_profit_threshold": {
+        "threshold": 0.49,
+        "profit_usd": 36707,
+        "customers_targeted": 422,
+        "churners_reached_pct": 79.4
+      },
+      "model_f1_threshold": {
+        "threshold": 0.6,
+        "profit_usd": 34662,
+        "customers_targeted": 347,
+        "churners_reached_pct": 70.6
+      },
+      "target_everyone": {
+        "threshold": 0.0,
+        "profit_usd": 19534,
+        "customers_targeted": 1000,
+        "churners_reached_pct": 100.0
+      }
+    }
+  },
+  "shap_importance": {
+    "tenure": 1.0288,
+    "InternetService": 0.5928,
+    "MonthlyCharges": 0.588,
+    "Contract": 0.5433,
+    "TotalCharges": 0.418,
+    "StreamingMovies": 0.2421,
+    "StreamingTV": 0.2297,
+    "OnlineSecurity": 0.1937,
+    "PaymentMethod": 0.1768,
+    "TechSupport": 0.1682,
+    "MultipleLines": 0.1634,
+    "PaperlessBilling": 0.1541,
+    "OnlineBackup": 0.1011,
+    "Dependents": 0.0965,
+    "DeviceProtection": 0.0952,
+    "SeniorCitizen": 0.0545,
+    "gender": 0.0158,
+    "Partner": 0.0091,
+    "PhoneService": 0.0052
+  },
+  "n_train": 5634,
+  "n_test": 1409
+}
